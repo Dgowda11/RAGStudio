@@ -1,0 +1,45 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Virtual environment
+.venv/
+venv/
+
+# Secrets
+.env
+.env.*
+
+!.env.example
+
+# Dataset files
+data/raw/*
+data/processed/*
+
+# Preserve directory structure
+!data/raw/csv/.gitkeep
+!data/raw/pdf/.gitkeep
+!data/raw/images/.gitkeep
+!data/processed/.gitkeep
+
+# Vector database
+storage/chroma/
+storage/*
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
