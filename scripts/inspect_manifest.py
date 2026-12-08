@@ -113,6 +113,37 @@ def export_candidates(df: pd.DataFrame) -> None:
     logger.info("Inventory saved to: %s", output_file)
 
 
+
+def inspect_employee_directory(df: pd.DataFrame) -> None:
+    """Inspect the exact employee directory manifest record."""
+
+    target_path = "00_COMPANY_CANON/employee_directory.csv"
+
+    employee = df[
+        df["path"].astype(str).str.strip() == target_path
+    ]
+
+    if employee.empty:
+        logger.error("Employee directory not found in manifest.")
+        return
+
+    if len(employee) > 1:
+        raise ValueError("Multiple matching employee directory records found.")
+
+    record = employee.iloc[0]
+
+    print("\nEMPLOYEE DIRECTORY — MANIFEST RECORD")
+    print("-" * 60)
+
+    for column, value in record.items():
+        print(f"{column}: {value}")
+
+    size_mb = record["size_bytes"] / (1024 ** 2)
+
+    print(f"\nFile size: {size_mb:.3f} MB")
+
+
+
 def main() -> None:
     """Execute manifest inspection."""
 
@@ -124,6 +155,8 @@ def main() -> None:
         analyze_formats(df)
 
         export_candidates(df)
+
+        inspect_employee_directory(df)
 
         logger.info("Manifest inspection completed.")
 
